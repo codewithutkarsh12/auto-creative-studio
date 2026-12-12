@@ -1,0 +1,236 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Local animation checks</title>
+<style>
+body{background:#37373e;color:#f3eefb;font:15px/1.5 system-ui;margin:10px}
+iframe{border:0;display:block}
+#samples{display:grid;grid-template-columns:repeat(4,280px);gap:8px}
+#samples iframe{width:280px;height:92px;background:#14141c;border-radius:9px}
+#samples div{margin:4px 0}
+#layouts{display:flex;gap:15px;align-items:start}
+</style>
+<div id="log"></div><div id="samples"></div><div id="layouts"></div>
+<script src="../dist/effects.js"></script><script src="../dist/recipes.js"></script><script src="../dist/expansion.js"></script><script src="../dist/nature.js"></script><script src="../dist/material.js"></script><script src="../dist/graphic.js"></script><script src="../dist/stories.js"></script><script src="../dist/exports.js"></script>
+<script>
+const log=document.querySelector('#log');
+const msg=s=>log.append(Object.assign(document.createElement('div'),{textContent:s}));
+const sizes=[[320,700],[390,844],[768,1024],[1024,768],[1280,720],[1440,900],[360,780],[414,896],[820,1180],[1536,864]];
+const recipe=i=>build(i,{...defaults(catalog[i]),duration:380},false);
+let checks=0,failed=0;
+function assert(ok,name){checks++;if(!ok){failed++;msg('Failed '+name)}}
+function frame(content,box){
+ return new Promise(res=>{
+   const f=document.createElement('iframe');
+   f.onload=()=>res(f);
+   if(content) f.srcdoc=content;
+   else f.src='../dist/index.html';
+   box.append(f);
+ });
+}
+async function layout(){
+ for (let [width,height] of sizes){
+   const el=document.createElement('div');document.querySelector('#layouts').append(el);
+   const f=await frame(null,el);f.width=width;f.height=height;
+   const d=f.contentDocument;
+   await d.fonts.ready;
+   const bounds=q=>d.querySelector(q).getBoundingClientRect();
+   const btn=bounds('#preview .surface'), controls=bounds('#controls');
+   assert(d.documentElement.scrollWidth<=width,'page width '+width);
+   assert(Math.abs(btn.left+btn.width/2-bounds('#stage').left-bounds('#stage').width/2)<1,'centered '+width);
+   assert(btn.left>=bounds('#stage').left&&btn.right<=bounds('#stage').right,'fully in view '+width);
+   assert(btn.width===220 && btn.height===66,'face '+width);
+   assert(controls.right<=width,'panel width '+width);
+   assert(bounds('#inkHex').right<=controls.right,'palette width '+width);
+   assert(bounds('.paging').left>=bounds('#title').right,'title overlap '+width);
+   assert(bounds('#bigCode').right<=width,'code width '+width);
+   assert(bounds('#intensity').width>=62,'slider '+width);
+   assert(bounds('#guide').right<=width,'header '+width);
+   assert(bounds('h1').height<30,'heading '+width);
+   assert(d.querySelectorAll('.option').length===96,width+' library');
+   assert(bounds('#expand').width>=44 && bounds('#next').height>=44,width+' mobile targets');
+   assert(bounds('#copy').right<=bounds('#bigCode').left,width+' copy');
+   assert(d.querySelector('#source').clientHeight>140,width+' readable snippet');
+   assert(bounds('#rate').right<=width,width+' transport');
+   assert(bounds('#device').right<=bounds('#expand').left,width+' device buttons');
+   assert(bounds('#reset').right<=controls.right,width+' editor tabs');
+   assert(bounds('#curveEdit').right<=controls.right,width+' easing editor');
+   const q=x=>d.querySelector(x);
+   const set=(x,v,evt='input')=>{q(x).value=v;q(x).dispatchEvent(new Event(evt,{bubbles:true}))};
+   if(width<=1020){
+    q('#browse').click();
+    q('#modal').scrollTop=540;
+    set('#filter',':new','change');
+    assert(q('#modal').scrollTop===0,width+' browsing resets to first result');
+    set('#filter','','change');q('.nav-header button').click();
+   }
+   q('#gallery').click();
+   const number=()=>Number(q('#galleryCount').textContent);
+   assert(number()===96&&q('#collection').open,width+' gallery');
+   assert(q('#collection').scrollWidth<=q('#collection').clientWidth,width+' gallery fit');
+   assert(bounds('#galleryStars').right<=bounds('#collection').right,width+' gallery buttons');
+   assert(bounds('#galleryGroup').width>=100,width+' gallery filter');
+   assert(Math.abs(bounds('#galleryNew').top-bounds('#galleryGroup').top)<4,width+' gallery toolbar alignment');
+   set('#gallerySearch','bezier handle');
+   assert(number()===1,width+' accents');
+   set('#gallerySearch','');
+   q('#galleryNew').click();
+   assert(number()===66,width+' latest');
+   set('#galleryGroup','Signals','change');
+   assert(number()===3,width+' gallery category');
+   set('#gallerySearch','radar sweep');
+   assert(number()===1,width+' gallery search');
+   set('#gallerySearch','nothingzzz');
+   assert(number()===0&&!q('#galleryEmpty').hidden,width+' gallery clear action');
+   q('#galleryClear').click();
+   assert(number()===96,width+' clear gallery');
+   d.querySelectorAll('#examples .edit')[95].click();
+   assert(!q('#collection').open&&q('#counter').textContent==='96',width+' gallery last to editor');
+   set('#filter',':new','change');
+   assert(d.querySelectorAll('.option:not([hidden])').length===66,width+' new filter');
+   q('#next').click();assert(q('#counter').textContent==='31',width+' wrap');
+   q('#previous').click();assert(q('#counter').textContent==='96',width+' reverse wrap');
+   set('#filter',':prior','change');
+   assert(d.querySelectorAll('.option:not([hidden])').length===30,width+' prior filter');
+   set('#filter','','change');q('#next').click();
+   if(width>1020)assert(Array.from(d.querySelectorAll('.option')).every(b=>b.scrollWidth<=b.clientWidth+1),width+' rail overflow');
+   msg(width+'×'+height+' · page '+d.documentElement.scrollWidth+'×'+d.documentElement.scrollHeight+' · button '+btn.width+'×'+btn.height);
+   if(width!==320)el.remove();
+ }
+}
+async function exportTest(i){
+ const result=recipe(i);
+ const block=document.createElement('div');
+ block.textContent=catalog[i][1];
+ document.querySelector('#samples').append(block);
+ const f=await frame('<!doctype html><style>body{display:grid;place-items:center;margin:0;min-height:100vh;}</style>'+result.parts.All,block);
+ const d=f.contentDocument, b=d.querySelector('button');
+ const screen=b.querySelector('.surface');
+ const name=catalog[i][1];
+ assert(screen.offsetWidth===220 && screen.offsetHeight===66,name+' component dimensions');
+ assert(b.getAttribute('aria-label').includes(name),name+' name');
+ const colors=['--fill','--ink'].map(n=>luminance(b.style.getPropertyValue(n).trim())).sort((a,b)=>a-b);
+ assert((colors[1]+.05)/(colors[0]+.05)>=4.5,name+' contrast');
+ assert(b.type==='button' && b.tabIndex===0,name+' keyboard operable');
+ assert(d.styleSheets[1].cssRules.length>=7,name+' parsed stylesheet');
+ const signal=kind=>b.dispatchEvent(new f.contentWindow.PointerEvent(kind,{bubbles:true,clientX:178,clientY:34,pointerType:'touch'}));
+ signal('pointerdown');
+ assert(b.style.getPropertyValue('--x')&&b.style.getPropertyValue('--x')!=='50%',name+' touch');
+ signal('pointerleave');
+ b.click();
+ assert(b.classList.contains('playing'),name+' activation');
+ if([3,4,11,27,29].includes(i))assert(b.getAttribute('aria-pressed')==='true',name+' toggle');
+ if(i===10)assert(b.getAttribute('aria-busy')==='true','download running');
+ const active=b.getAnimations({subtree:true});
+ assert(active.length>1,name+' active animation');
+ const visual=active.filter(a=>a.animationName||a.effect.target!==b);
+ assert(visual.every(a=>a.effect.getComputedTiming().endTime<=381),name+' within duration');
+ if(i>=30){
+  assert(visual.some(a=>a.effect.getKeyframes().some(k=>Object.keys(k).length>4)),name+' animated properties');
+  const read=()=>{
+   return visual.map(a=>{
+    const e=a.effect;
+    const style=f.contentWindow.getComputedStyle(e.target,e.pseudoElement);
+    const keys=new Set(e.getKeyframes().flatMap(k=>Object.keys(k)));
+    return [...keys].filter(k=>!['offset','easing','composite','computedOffset'].includes(k)).map(k=>style[k]).join('|');
+   }).join(' ');
+  };
+  active.forEach(a=>{a.pause();a.currentTime=0});
+  const initial=read();
+  const different=[.25,.45,.68].some(t=>{
+    active.forEach(a=>a.currentTime=t*380);
+    return read()!==initial;
+  });
+  assert(different,name+' computed motion');
+  active.forEach(a=>a.play());
+ }
+ assert(active.some(a=>a.effect.target!==b||a.animationName),name+' visual track');
+ assert(d.documentElement.scrollWidth<=f.clientWidth,name+' snippet width');
+ await Promise.all(active.map(a=>a.finished.catch(()=>{})));
+ if(i===10)await new Promise(res=>requestAnimationFrame(()=>requestAnimationFrame(res)));
+ if(i===10)assert(b.textContent.includes('Downloaded')&&!b.hasAttribute('aria-busy'),'download finish');
+ b.setAttribute('data-quiet','');
+ b.click();
+ assert(b.classList.contains('flash')&&!b.classList.contains('playing'),name+' motion fallback');
+ assert(!b.getAnimations({subtree:true}).some(a=>a.playState==='running'),name+' no moving parts');
+ block.remove();
+ if([3,4,11,27,29].includes(i))assert(b.getAttribute('aria-pressed')==='false',name+' untoggle');
+}
+async function tailwindTest(i){
+ const result=recipe(i);
+ const block=document.createElement('div');
+ block.textContent='Tailwind · '+catalog[i][1];
+ document.querySelector('#samples').append(block);
+ const f=await frame('<!doctype html><style>body{margin:0}</style>'+result.parts.Tailwind,block);
+ const d=f.contentDocument,b=d.querySelector('button');
+ const name=catalog[i][1];
+ assert(b.classList.contains('touch-manipulation')&&b.classList.contains('grid'),name+' Tailwind classes');
+ assert(b.offsetWidth===220&&b.offsetHeight===66,name+' Tailwind standalone dimensions');
+ b.click();
+ assert(b.getAnimations({subtree:true}).length>1,name+' Tailwind activated');
+ block.remove();
+}
+async function studio(){
+ const d=document.querySelector('#layouts iframe').contentDocument;
+ const q=s=>d.querySelector(s), tap=s=>q(s).click();
+ const input=(s,val,kind='input')=>{q(s).value=val;q(s).dispatchEvent(new Event(kind,{bubbles:true}))};
+ const nextFrame=()=>new Promise(r=>requestAnimationFrame(r));
+ const response=await fetch(q('#registry').href);
+ const data=await response.json();
+ assert(response.ok&&JSON.stringify(data)===JSON.stringify(registry()),'served registry matches the builder');
+ for (const [mode,w] of [['desktop',1024],['phone',375],['fit',0]]){
+    tap('[data-width="'+mode+'"]');
+    const v=q('#viewport');
+    assert(w?v.offsetWidth===w:!v.hasAttribute('data-caption'),'device '+mode);
+    const face=q('#preview button').getBoundingClientRect(),stage=q('#stage').getBoundingClientRect();
+    assert(Math.abs(face.x+face.width/2-stage.x-stage.width/2)<1,'preview alignment '+mode);
+ }
+ for (const i of [10,11,21]){
+  const name=catalog[i][1];
+  d.querySelectorAll('.option')[i].click();
+  input('#length',900);input('#delay',100);input('#layer','lift','change');
+  tap('#play');
+  assert(q('#play').title==='Play',name+' pause');
+  input('#seek',550);
+  await nextFrame();await nextFrame();
+  const btn=q('#preview button'),tracks=btn.getAnimations({subtree:true});
+  assert(tracks.length>=3&&tracks.every(a=>a.playState==='paused'&&Math.abs(a.currentTime-550)<1),name+' scrubbing');
+  assert(q('#now').textContent==='550'&&q('#end').textContent==='1000',name+' playhead timing');
+  if(i===10)assert(btn.textContent.includes('50%'),'scrub progress value');
+  if(i===11)assert(btn.getAttribute('aria-pressed')==='true','scrub preserves toggle state');
+  if(i===21)input('#seek',775);
+  const finished=tracks.filter(a=>a.currentTime>=a.effect.getComputedTiming().endTime);
+  const running=tracks.filter(a=>!finished.includes(a));
+  input('#rate',2,'change');tap('#play');
+  assert(running.every(a=>a.playbackRate===2&&a.playState==='running'),name+' resume');
+  if(i===21)assert(finished.length>2&&finished.every(a=>a.playState!=='running'),'finished letters stay still on resume');
+  await Promise.all(running.map(a=>a.finished.catch(()=>{})));
+  await nextFrame();await nextFrame();
+  assert(q('#now').textContent==='1000'&&q('#play').title==='Play',name+' finish');
+  if(i===10){
+   input('#seek',1000);
+   await nextFrame();await nextFrame();
+   assert(q('#preview button').textContent.includes('Downloaded')&&!q('#preview button').hasAttribute('aria-busy'),'scrub to final frame');
+  }
+  tap('#reset');assert(q('#delay').value==='0'&&q('#layer').value==='',name+' reset mix and timeline');
+ }
+ tap('#reduceSmall');tap('#play');
+ assert(q('#seek').disabled&&q('#preview button').classList.contains('flash'),'manual reduced motion');
+ tap('#reduceSmall');
+ tap('[data-panel="report"]');tap('#measure');
+ const start=performance.now();
+ while(q('#measure').disabled&&performance.now()-start<5500)await nextFrame();
+ assert(/fps .* ms peak/.test(q('#metrics').textContent),'frame sample');
+ msg('Checks · '+q('#metrics').textContent);
+}
+async function run(){
+ await layout();
+ for(const fn of [exportTest,tailwindTest]){
+   for(let start=0;start<catalog.length;start+=24){
+     await Promise.all(catalog.slice(start,start+24).map((_,i)=>fn(i+start)));
+   }
+ }
+ await studio();
+ msg('FINISHED · '+checks+' assertions · '+failed+' failures');
+}
+run().catch(e=>msg('ERROR '+e.stack));
+</script>

@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>Visual motion review</title>
+<style>
+body{display:grid;grid-template-columns:repeat(6,224px);gap:2px;margin:0;background:#0d0c10;color:#cbc9db;font:12px system-ui}
+section{display:grid;justify-items:center;background:#19191f;align-items:center;padding:8px 0 4px;height:82px}
+button{scale:.88}
+</style>
+<script src="../dist/effects.js"></script><script src="../dist/recipes.js"></script><script src="../dist/expansion.js"></script><script src="../dist/nature.js"></script><script src="../dist/material.js"></script><script src="../dist/graphic.js"></script><script src="../dist/stories.js"></script><script src="../dist/exports.js"></script>
+<body>
+<script>
+const css=document.createElement('style'),pieces=[],data=new URL(location.href).searchParams;
+const offset=Number(data.get('frame')||0);
+const first=Number(data.get('first')||30);
+const start=[];
+catalog.slice(first).forEach((item,j)=>{
+ const r=build(first+j,defaults(item),false);
+ const el=document.createElement('section');
+ el.innerHTML=r.parts.HTML+'<div>'+(first+j+1)+' · '+item[1]+'</div>';
+ pieces.push(r.parts.CSS);document.body.append(el);
+ const b=el.querySelector('button');
+ connect(b,r.hook);
+ if(offset)start.push(()=>{b.click();for(const a of b.getAnimations({subtree:true})){a.pause();a.currentTime=item[4]*offset}});
+});
+css.textContent=pieces.join('\n');document.head.append(css);start.forEach(fn=>fn());
+</script>

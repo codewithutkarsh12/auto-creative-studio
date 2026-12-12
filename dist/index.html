@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0d10">
+  <meta name="robots" content="noindex,nofollow">
+  <title>AUTO Creative Studio V2</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="studio.css">
+  <style id="effect-styles"></style>
+  <script src="effects.js" defer></script>
+  <script src="recipes.js" defer></script>
+  <script src="expansion.js" defer></script>
+  <script src="nature.js" defer></script>
+  <script src="material.js" defer></script>
+  <script src="graphic.js" defer></script>
+  <script src="stories.js" defer></script>
+  <script src="exports.js" defer></script>
+  <script src="lab.js" defer></script>
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <a href="#preview" class="skip">Skip to preview</a>
+  <header>
+    <div class="brand">
+      <div class="wordmark" aria-label="AUTO"><img src="mark.svg" alt=""><svg viewBox="0 0 83 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 19 12 1h6l4 18h-5.4l-.68-3.5H8L5.8 19Zm10.5-7.6h4.75l-1.1-5.6ZM24 1h5.4l-1.9 11.1q-.5 2.9 3.6 2.9 4.4 0 4.96-3L38 1h5.3l-2 11.5Q40.2 19.4 30.5 19.4q-9.6 0-8.5-7zM44.9 1h18.7l-.8 4.6h-6.7L53.8 19h-5.5l2.4-13.4h-6.6zM73.6.6q10.5 0 9 9.4-1.7 9.4-12.1 9.4-10.5 0-8.9-9.4Q63.2.6 73.6.6Zm-.7 4.5q-5 0-5.9 4.9-.8 4.9 4.2 4.9 5.1 0 6-4.9.8-4.9-4.3-4.9Z"/></svg></div>
+      <span class="separator"></span><h1>Creative Studio <small>V2</small></h1>
+    </div>
+    <div class="header-actions">
+      <label class="switch"><span>Reduce motion</span><input type="checkbox" id="reduce" role="switch"><i></i></label>
+      <span class="separator"></span>
+      <button id="saved" aria-label="Presets" aria-haspopup="dialog" title="Presets and registry"><i data-icon="stack"></i><span>Presets</span></button>
+      <button id="gallery" aria-label="Gallery" title="Gallery" aria-haspopup="dialog"><i data-icon="grid"></i><span>Gallery</span></button>
+      <button id="guide" aria-label="Lab guide" title="Lab guide"><i data-icon="book"></i><span>Lab guide</span></button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside id="rail"><nav id="library" aria-label="Animation library"></nav></aside>
+    <main>
+      <div class="compact">
+        <button id="browse" aria-haspopup="dialog"><i data-icon="grid"></i>Animations <span class="count" data-count>96</span><i data-icon="down"></i></button>
+        <label class="switch"><span>Reduce motion</span><input type="checkbox" id="reduceSmall" role="switch"><i></i></label>
+      </div>
+      <div class="intro">
+        <div class="identity"><div class="name"><h2 id="title">Magnetic</h2><span id="category">Hover</span><button class="icon-button" id="star" aria-pressed="false" aria-label="Favorite this animation" title="Favorite this animation"><i data-icon="star"></i></button></div>
+          <p id="hint"></p></div>
+        <div class="paging">
+          <span class="index"><span id="counter">01</span> / <span data-count>96</span></span>
+          <button id="previous" title="Previous animation" aria-label="Previous animation"><i data-icon="prev"></i></button>
+          <button id="next" title="Next animation" aria-label="Next animation"><i data-icon="next"></i></button>
+        </div>
+      </div>
+      <div id="stage-slot">
+        <section id="stage" class="panel" data-view="waves" aria-label="Interactive preview">
+          <div class="art" aria-hidden="true"><canvas></canvas></div>
+          <div class="stage-top">
+            <span class="live"><i></i><span id="live-label">Live preview</span></span>
+            <div id="device" role="group" aria-label="Preview size">
+              <button data-width="fit" aria-label="Fit to canvas" title="Fit to canvas" aria-pressed="true"><i data-icon="fit"></i></button>
+              <button data-width="desktop" aria-label="Desktop preview" title="Desktop preview" aria-pressed="false"><i data-icon="desktop"></i></button>
+              <button data-width="phone" aria-label="Mobile preview" title="Mobile preview" aria-pressed="false"><i data-icon="phone"></i></button>
+            </div>
+            <button id="expand" class="icon-button" aria-label="Expand preview" title="Expand preview"><i data-icon="expand"></i></button>
+          </div>
+          <div id="viewport"><div id="preview" tabindex="-1"></div></div>
+          <div class="stage-bottom">
+            <button id="replay" title="Replay animation"><i data-icon="replay"></i>Replay</button>
+            <div class="backdrops" role="group" aria-label="Preview background">
+              <button data-view="waves" title="Wave background" aria-label="Wave background" aria-pressed="true"><i data-icon="waves"></i></button>
+              <button data-view="grid" title="Dot grid" aria-label="Dot grid" aria-pressed="false"><i data-icon="dots"></i></button>
+              <button data-view="plain" title="Plain background" aria-label="Plain background" aria-pressed="false"><i data-icon="plain"></i></button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="transport">
+        <button id="play" title="Play" aria-label="Play"><i data-icon="play"></i></button>
+        <input type="range" min="0" max="450" value="0" step="1" id="seek" aria-label="Timeline position">
+        <span class="time"><span id="now">0</span> / <span id="end">450</span> ms</span>
+        <div class="speed"><select id="rate" aria-label="Preview speed" title="Preview speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><i data-icon="down"></i></div>
+      </div>
+      <div class="panels">
+        <section id="controls" class="panel" aria-label="Animation controls">
+          <div id="controlTabs" class="panel-heading" role="group" aria-label="Editor panels">
+            <button data-panel="settings" aria-pressed="true">Controls</button>
+            <button data-panel="timing" aria-pressed="false">Timeline</button>
+            <button data-panel="mix" aria-pressed="false">Mix</button>
+            <button data-panel="report" aria-pressed="false">Checks</button>
+            <button id="reset" aria-label="Reset" title="Reset this animation"><i data-icon="reset"></i></button>
+          </div>
+          <div class="settings" id="settings">
+            <div class="parameter">
+              <label for="duration">Duration</label>
+              <input type="range" id="duration" min="100" max="2400" step="10" value="450">
+              <output for="duration" id="durationOut"></output>
+            </div>
+            <div class="parameter">
+              <label for="easing">Easing</label>
+              <div class="select-wrapper"><svg viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><path id="curve" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <select id="easing" aria-label="Easing"></select><i data-icon="down"></i>
+                <button id="curveEdit" class="icon-button" title="Edit Bézier curve" aria-label="Edit Bézier curve"><i data-icon="pen"></i></button>
+              </div>
+            </div>
+            <div class="parameter">
+              <label for="intensity">Intensity</label>
+              <input type="range" id="intensity" min="0" max="100" value="70">
+              <output for="intensity" id="intensityOut"></output>
+            </div>
+            <div class="palette">
+              <div><label for="fill">Button color</label><div class="color-field"><input id="fill" type="color" value="#b196ff"><input aria-label="Button color hex" id="fillHex" type="text" spellcheck="false" maxlength="7"></div></div>
+              <div><label for="ink">Text color</label><div class="color-field"><input id="ink" type="color" value="#180f2e"><input aria-label="Text color hex" id="inkHex" type="text" spellcheck="false" maxlength="7"></div></div>
+            </div>
+            <div id="contrast" hidden>Low text contrast. <button id="fix">Adjust text</button></div>
+          </div>
+          <div class="settings" id="timing" hidden>
+            <div class="parameter"><label for="delay">Delay</label><input type="range" id="delay" min="0" max="1500" step="10" value="0"><output for="delay" id="delayOut"></output></div>
+            <div class="parameter"><label for="length">Duration</label><input type="range" id="length" min="100" max="2400" step="10"><output for="length" id="lengthOut"></output></div>
+            <div class="tracks">
+              <div class="track-info"><span id="trackName"></span><span id="trackSpan"></span></div>
+              <div id="runway"><div id="clip"></div><div id="cursor"></div></div>
+            </div>
+            <div class="note">Drag the playhead below the preview to inspect a frame. Delay and duration are exported. Playback speed is for preview only.</div>
+          </div>
+          <div class="settings" id="mix" hidden>
+            <div class="layers"><i data-icon="stack"></i><span id="baseName"></span><span class="tagline">Base</span></div>
+            <div class="parameter"><label for="layer">Layer</label><div class="select-wrapper"><select id="layer"></select><i data-icon="down"></i></div></div>
+            <div class="parameter"><label for="blend">Strength</label><input type="range" id="blend" min="0" max="100"><output for="blend" id="blendOut"></output></div>
+            <div class="note">Mix in one compatible movement. The two layers share a clock and easing curve. Choose None to remove the second layer.</div>
+          </div>
+          <div id="report" class="settings" hidden>
+            <div id="audit"></div>
+            <div class="sample"><button id="measure">Measure frames</button><output id="metrics" aria-live="polite">Run a 2 s sample</output></div>
+            <div class="note">Samples browser frames during preview. Contrast uses the base colors. Test glass over your real background.</div>
+          </div>
+        </section>
+        <div id="code-slot">
+          <section id="code" class="panel" aria-label="Implementation code">
+            <div class="panel-heading"><h3><i data-icon="code"></i>Code</h3>
+              <div class="utilities">
+                <button id="copy" title="Copy current code"><i data-icon="copy"></i><span>Copy code</span></button>
+                <button id="bigCode" class="icon-button" title="Expand code" aria-label="Expand code"><i data-icon="expand"></i></button>
+              </div>
+            </div>
+            <div id="tabs" role="group" aria-label="Code to view and copy">
+              <button aria-pressed="true" data-tab="All">All</button><button aria-pressed="false" data-tab="HTML">HTML</button><button aria-pressed="false" data-tab="CSS">CSS</button><button aria-pressed="false" data-tab="JS">JS</button><button aria-pressed="false" data-tab="React">React</button><button aria-pressed="false" data-tab="Tailwind">Tailwind</button>
+            </div>
+            <pre id="source" aria-label="Implementation" tabindex="0"><code></code></pre>
+            <span id="copy-status" role="status" class="sr"></span>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <dialog id="presets" class="studio-dialog" aria-labelledby="savedTitle">
+    <div class="help-head"><h2 id="savedTitle">Presets</h2><button data-dismiss class="icon-button" aria-label="Close presets"><i data-icon="close"></i></button></div>
+    <p id="storageInfo">Your favorites and named presets stay in this browser.</p>
+    <form id="savePreset">
+      <label for="presetName">Save current settings</label>
+      <div class="formRow"><input type="text" id="presetName" placeholder="Preset name" maxlength="52" required><button class="primary">Save preset</button></div>
+    </form>
+    <div id="notice" role="status"></div>
+    <div id="savedList"></div>
+    <div class="exportRow"><div><h3>Animation registry</h3><p><span data-count>96</span> effects with defaults and reusable HTML, CSS and JS.</p></div><a download="auto-creative-studio-v2.json" id="registry" href="registry.json">Save JSON</a></div>
+  </dialog>
+  <dialog id="curveEditor" class="studio-dialog" aria-labelledby="bezierTitle">
+    <div class="help-head"><h2 id="bezierTitle">Custom easing</h2><button class="icon-button" data-dismiss aria-label="Close easing editor"><i data-icon="close"></i></button></div>
+    <p>Drag the handles or enter control points. Y values outside 0–1 create overshoot.</p>
+    <svg viewBox="0 -30 320 320" id="graph" aria-label="Cubic Bézier curve" role="img">
+      <defs><pattern id="grid" width="33" height="33" patternUnits="userSpaceOnUse" x="28" y="64"><path d="M0 33V0H33" fill="none" stroke="#393846"/></pattern></defs>
+      <rect width="264" height="132" x="28" y="64" fill="url(#grid)" stroke="#484652"/>
+      <path d="M28 196 292 64" stroke="#696575" stroke-dasharray="4 5"/>
+      <path id="lineA" stroke="#a899fc"/><path id="lineB" stroke="#80eec1"/>
+      <path id="path" stroke="#ece6ff" fill="none" stroke-width="3"/>
+      <circle r="9" id="handleA" fill="#ba9aff"/><circle r="9" id="handleB" fill="#80eec1"/>
+    </svg>
+    <form id="curveForm">
+      <div class="points"></div>
+      <div class="formRow"><button type="button" id="linear">Linear</button><button class="primary">Apply curve</button></div>
+    </form>
+  </dialog>
+  <dialog id="modal" aria-label="Expanded view"></dialog>
+  <dialog id="collection" aria-labelledby="gallery-title">
+    <div class="gallery-top">
+      <div class="gallery-title-row">
+        <div><h2 id="gallery-title">Animation gallery <span class="count" id="galleryCount" role="status"></span></h2>
+          <p>Try a button or select its name to edit the effect.</p>
+        </div>
+        <button class="icon-button" id="close-gallery" aria-label="Close gallery"><i data-icon="close"></i></button>
+      </div>
+      <div class="gallery-tools">
+        <div class="search-field"><i data-icon="search"></i><input id="gallerySearch" type="search" placeholder="Search gallery" aria-label="Search gallery" autocomplete="off"></div>
+        <div class="select-wrapper"><select id="galleryGroup" aria-label="Gallery category"><option value="">All categories</option></select><i data-icon="down"></i></div>
+        <button id="galleryNew" aria-pressed="false">New <span data-new-count>66</span></button>
+        <button id="galleryStars" aria-pressed="false" aria-label="Show gallery favorites" title="Favorites"><i data-icon="star"></i></button>
+      </div>
+    </div>
+    <div id="examples"></div>
+    <div id="galleryEmpty" hidden><p>No matching animations</p><button class="primary" id="galleryClear">Show all animations</button></div>
+  </dialog>
+  <dialog id="instructions" aria-labelledby="helpTitle">
+    <div class="help-head"><h2 id="helpTitle">Lab guide</h2><button class="icon-button" id="close-guide" aria-label="Close guide"><i data-icon="close"></i></button></div>
+    <h3>Try an effect</h3>
+    <p>Choose an animation and interact with the preview. In Gallery, choose New to see the 66 latest additions. Search by name, label or category. Choose the name under a button to edit it. Use Tab to move, Enter or Space to activate a button, and the arrow keys inside the animation list to switch effects. Escape closes expanded views.</p>
+    <h3>Adjust and reuse</h3>
+    <p>Save a named preset to keep a setup after reload. Favorites and presets stay on this device. Reset restores the selected effect. Reduce motion follows your device by default. You can also switch it on here. Zero intensity gives instant feedback.</p>
+    <p>Choose All and Copy code for a complete HTML snippet, or copy HTML, CSS and JS separately. Place the script after its button. React exports a client component with an optional onActivate handler. Tailwind exports HTML for your Tailwind build with additional motion CSS and JavaScript. The code includes your current colors and timing, and respects reduced motion.</p>
+    <h3>Playback and mixing</h3>
+    <p>Switch between the canvas, a desktop frame and a phone frame. These simulate component widths on the canvas. Use Timeline for timing, Mix to add a layer, and Checks for a quick accessibility and frame sample. The curve icon next to Easing opens the Bézier editor.</p>
+    <h3>About the examples</h3>
+    <p>The first 12 names and groups come from the saved Faros Agency “UI LAB — 005” screenshot and the December 10 AUTO demo. The next 18 effects and all 66 additions are original designs. Glass uses layered CSS highlights and backdrop filtering with a solid fallback. The artwork, icons and animation curves are new interpretations. A still image cannot establish exact motion.</p>
+    <p>All actions are local demos. Download progress, subscriptions, likes and success states are simulated. Connect them to real events before using them in a product.</p>
+  </dialog>
+  <div id="status" class="sr" role="status"></div>
+</body>
+</html>

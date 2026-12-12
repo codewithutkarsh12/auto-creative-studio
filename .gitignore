@@ -1,0 +1,33 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.openai/
+.sites-checkout/
+.vercel/
+.dev.vars
+*.key
+*.pem
+*.p12
+*.pfx
+*.log
+node_modules/
+.DS_Store
+__pycache__/
+coverage/
+playwright-report/
+test-results/
+
+# Generated browser test files
+/dist/checks.html
+/dist/contact.html
+/dist/react-check.js
+/dist/react-check.html
+/dist/phone-test.html
+
+# Local exports and archives
+/exports/
+/*.html
+/*.jsx
+/*.tar
+/*.zip

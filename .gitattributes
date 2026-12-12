@@ -1,0 +1,6 @@
+# Preserve exact site and font license bytes across clones.
+dist/** -text
+*.woff binary
+*.md text eol=lf
+*.cjs text eol=lf
+tests/** text eol=lf
