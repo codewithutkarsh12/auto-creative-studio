@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatar Lab frame sampling</title>
+<style>
+  body { color:white;background:#101014;font:14px/1.45 sans-serif }
+  #host { width:min(320px,100%);aspect-ratio:1 }
+  pre { white-space:pre-wrap }
+</style>
+<h1>Avatar Lab frame sampling</h1>
+<p>Foreground benchmark using one animated character at a time. Each sample measures callback intervals, including the browser scheduler and main-thread work. It cannot measure physical display refresh or GPU execution time.</p>
+<div id="host"></div>
+<pre id="result">Preparing…</pre>
+<script type="module">
+const host = document.querySelector('#host');
+const report = s => document.querySelector('#result').textContent += '\n'+s;
+let player;
+try {
+  const {createPlayer} = await import('../../dist/avatar/player.js');
+  const {defaultConfig} = await import('../../dist/avatar/model.js');
+  const {examples} = await import('../../dist/avatar/engine/index.js');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) throw Error('Reduced motion enabled. No automatic benchmark.');
+  report('Controller • working • neutral • '+host.clientWidth+' CSS px • DPR '+devicePixelRatio);
+  let renderer;
+  const marks = [];
+  player=createPlayer(host,{
+    onTime:()=>marks.push(performance.now()),
+    onRenderer:active=>renderer=active
+  });
+  for (const material of ['flat','glass','fluffy']) {
+    player.update(examples[0],{...defaultConfig(),state:'working',material,followPointer:false});
+    const end=performance.now()+25000;
+    while(renderer.reason.includes('Loading') && performance.now()<end) {
+      await new Promise(requestAnimationFrame);
+    }
+    if(renderer.mode!=='Canvas' || renderer.material!==material) {
+      report('BLOCKED '+material+' '+renderer.reason);
+      continue;
+    }
+    player.restart();
+    marks.length=0;
+    while(marks.length<29 && performance.now()<end) await new Promise(requestAnimationFrame);
+    player.pause();
+    if(marks.length<29) throw Error('Timed out collecting '+material+' frames');
+    // Discard four initial frames and measure the following 24 intervals.
+    const times=marks.slice(4,29);
+    const deltas=times.slice(1).map((t,i)=>t-times[i]).sort((a,b)=>a-b);
+    const median=(deltas[11]+deltas[12])/2;
+    const avgHz=24000/(times[24]-times[0]);
+    report(material+' • 24 intervals (ms) • median '+median.toFixed(1)+' • max '+deltas[23].toFixed(1)+' • mean callbacks/s '+avgHz.toFixed(1));
+  }
+  report('PASS completed available frame samples');
+} catch (error) { report('ERROR '+error.message); }
+finally { player?.destroy(); }
+</script>
+</html>

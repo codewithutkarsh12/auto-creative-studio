@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Avatar Lab renderer verification</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  body { background:#101014; color:white; margin:24px; font:14px/1.5 sans-serif }
+  main { display:flex; gap:8px }
+  main div { width:132px; height:132px }
+  #result { white-space:pre-wrap }
+</style>
+<h1>Preview renderer checks</h1>
+<main><div id="a"></div><div id="b"></div></main>
+<pre id="result" role="status">Loading…</pre>
+<script type="module">
+const log = document.querySelector('#result');
+const report = s=>log.textContent+='\n'+s;
+const frame = ()=>new Promise(requestAnimationFrame);
+const assert = (x,label)=>{if(!x) throw Error(label)};
+const a = document.querySelector('#a'), b = document.querySelector('#b');
+function image(host) {
+  const canvas = host.querySelector('canvas');
+  const data = canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+  let alpha = 0, hash = 31;
+  for (let i=0;i<data.length;i+=4) {
+    alpha += data[i+3];
+    hash = Math.imul(hash ^ data[i] ^ (data[i+3]<<16), 16777619);
+  }
+  assert(alpha>255*50,'transparent canvas');
+  return hash;
+}
+const seenContexts = new Set();
+const original = HTMLCanvasElement.prototype.getContext;
+let player, reference, renderer, time, otherTime, emulateNoGL = false;
+try {
+  HTMLCanvasElement.prototype.getContext = function(type,...args){
+    if (type==='webgl2' && emulateNoGL) return null;
+    const result = original.call(this,type,...args);
+    if(type === 'webgl2' && result) seenContexts.add(result);
+    return result;
+  };
+  const {createPlayer} = await import('../../dist/avatar/player.js');
+  const {examples,STATES,MOODS} = await import('../../dist/avatar/engine/index.js');
+  const {defaultConfig} = await import('../../dist/avatar/model.js');
+  const config = defaultConfig();
+  const prototype = examples[0];
+  const update = (overrides={})=>player.update(prototype, {...config,...overrides});
+  player = createPlayer(a,{onTime:t=>time=t,onRenderer:r=>renderer=r});
+  reference = createPlayer(b,{onTime:t=>otherTime=t});
+  update();
+  reference.update(prototype,config);
+  assert(renderer.mode==='Canvas','Canvas unsupported');
+  await frame();
+  let count = 0;
+  const {characters} = await (await fetch('../../dist/avatar/registry.json')).json();
+  assert(characters.length === 23,'catalog size');
+  for (const {definition,color} of characters) for (const state of STATES) for (const mood of MOODS) {
+    player.update(definition,{...config,color,state,mood});
+    player.seek(.63);
+    const hash = image(a);
+    player.seek(2.52);
+    image(a);
+    player.seek(.63);
+    assert(image(a)===hash,'seek mismatch: '+definition.id+' '+state+' '+mood);
+    count++;
+  }
+  report(count+' Canvas character/state/mood combinations painted and reproduced after seeking.');
+  assert(!seenContexts.size,'premature WebGL use');
+  update();
+  const samples=[];
+  player.restart();
+  for(let i=0;i<13;i++) samples.push(await frame());
+  player.pause();
+  const frozen = time;
+  await frame();
+  assert(frozen===time && time>0,'RAF did not stop');
+  const intervals=samples.slice(1).map((t,i)=>t-samples[i]).sort((x,y)=>x-y);
+  report('12 RAF intervals in ms, median '+((intervals[5]+intervals[6])/2).toFixed(1)+', max '+intervals[11].toFixed(1)+'.');
+  for(const pointerType of ['mouse','pen','touch']){
+    player.restart();
+    reference.restart();
+    const {left,top} = a.getBoundingClientRect();
+    a.dispatchEvent(new PointerEvent('pointerdown',{clientX:left+128,clientY:top+4,pointerType,isPrimary:true}));
+    for(let i=0;i<8;i++) await frame();
+    player.pause();
+    reference.pause();
+    assert(Math.abs(time-otherTime)<.001,'clock mismatch '+pointerType);
+    assert(image(a)!==image(b),'no change vs reference '+pointerType);
+  }
+  report('Synthetic mouse, pen and touch gaze differ from matched untracked Canvas.');
+  for (const toggle of ['reducedMotion','still']) {
+    update({[toggle]:true});
+    player.play();
+    const hash=image(a);
+    await frame();
+    await frame();
+    assert(time===0 && hash===image(a),toggle+' still mode');
+  }
+  report('Both motion overrides prevented playback.');
+  update({renderer:'scene'});
+  if(renderer.mode === 'CSS 3D'){
+    const view=a.querySelector('[data-view]');
+    assert(getComputedStyle(view).transformStyle==='preserve-3d','invalid CSS scene');
+    const transform=view.style.transform;
+    player.seek(1);
+    assert(view.style.transform!==transform,'CSS transform unchanged');
+    report('CSS 3D scene mounted with changing transforms.');
+  } else report('BLOCKED CSS 3D unavailable.');
+  update({renderer:'svg'});
+  assert(a.querySelector('svg') && renderer.mode === 'SVG','SVG missing');
+  report('SVG fallback mounted.');
+  update();
+  player.seek(1);
+  const flat = image(a);
+  for (const material of ['glass','fluffy']){
+    update({material});
+    const start=performance.now();
+    while(renderer.reason.includes('Loading') && performance.now()-start<6000) await frame();
+    const hash = image(a);
+    if(renderer.material===material){
+      assert(seenContexts.size && hash!==flat,material+' unchanged');
+      report(material+' used WebGL2 and produced distinct pixels.');
+    } else {
+      assert(renderer.material==='flat' && renderer.reason && !renderer.reason.includes('Loading'),'silent or pending fallback');
+      report('BLOCKED '+material+' WebGL2. Flat fallback rendered. '+renderer.reason);
+    }
+    update({material,depth:0});
+    assert(renderer.material==='flat' && renderer.reason.includes('depth'),'depth fallback');
+  }
+  emulateNoGL = true;
+  for (const material of ['glass','fluffy']) {
+    update({material});
+    await frame();
+    await frame();
+    assert(renderer.material==='flat' && renderer.reason.includes('WebGL2'),material+' missing WebGL2');
+    image(a);
+    update();
+  }
+  report('Both finishes fell back to visible flat pixels with WebGL2 deliberately disabled.');
+  emulateNoGL = false;
+  update({material:'glass'});
+  update();
+  await frame();
+  assert(renderer.material==='flat' && !renderer.reason,'stale handler overwrote flat material');
+  update({material:'fluffy'});
+  player.destroy();
+  reference.destroy();
+  await frame();
+  await frame();
+  assert(!a.childElementCount && !b.childElementCount,'late paint after destroy');
+  const lost = [...seenContexts].filter(gl=>gl.isContextLost()).length;
+  report(lost+' of '+seenContexts.size+' observed WebGL2 contexts explicitly lost after release.');
+  report('PASS available preview rendering checks');
+} catch(error) {
+  report('ERROR '+error.message+' '+String(error.stack).replace(/\n/g,' '));
+} finally {
+  HTMLCanvasElement.prototype.getContext = original;
+  player?.destroy(); reference?.destroy();
+}
+</script></html>

@@ -1,0 +1,17 @@
+Checking prerequisites…
+Layout 1440×900 · 18 passed
+Layout 1024×768 · 18 passed
+Layout 768×1024 · 19 passed
+Layout 390×844 · 19 passed
+Layout 375×812 · 19 passed
+Layout 320×700 · 19 passed
+Gallery and favorites · 35 passed
+Appearance, camera, gaze and reset · 11 passed
+States, moods, keyboard events and timeline · 43 passed
+Presets · 9 passed
+Geometry validation · 6 passed
+Code formats · 14 passed
+Corrupt local records · 2 passed
+Navigation and isolation · 6 passed
+PASS · 238 passed checks · 0 failures
+Failed requests []

@@ -1,0 +1,15 @@
+WebKitGTK 2.54.3 /tests/checks.html
+320×700 · page 320×1309 · button 220×66
+390×844 · page 390×1310 · button 220×66
+768×1024 · page 768×1036 · button 220×66
+1024×768 · page 1024×817 · button 220×66
+1280×720 · page 1280×817 · button 220×66
+1440×900 · page 1440×940 · button 220×66
+360×780 · page 360×1289 · button 220×66
+414×896 · page 414×1327 · button 220×66
+820×1180 · page 820×1181 · button 220×66
+1536×864 · page 1536×881 · button 220×66
+Checks · 34 fps · 273.0 ms peak
+FINISHED · 2071 assertions · 0 failures
+Failed resource requests: []
+Button Lab avatar asset requests: 0

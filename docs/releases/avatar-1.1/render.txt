@@ -1,0 +1,14 @@
+WebKitGTK 2.54.3 /tests/avatar/player.html
+Loading…
+276 Canvas character/state/mood combinations painted and reproduced after seeking.
+12 RAF intervals in ms, median 16.0, max 18.0.
+Synthetic mouse, pen and touch gaze differ from matched untracked Canvas.
+Both motion overrides prevented playback.
+CSS 3D scene mounted with changing transforms.
+SVG fallback mounted.
+glass used WebGL2 and produced distinct pixels.
+fluffy used WebGL2 and produced distinct pixels.
+Both finishes fell back to visible flat pixels with WebGL2 deliberately disabled.
+2 of 2 observed WebGL2 contexts explicitly lost after release.
+PASS available preview rendering checks
+Failed resource requests: []

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'">
+<title>AUTO · Local event demo</title>
+<style>
+:root{background:#101015;color:#e9e4f7;font:16px/1.55 system-ui,sans-serif;color-scheme:dark}
+main{max-width:38rem;margin:4vh auto;padding:1rem;text-align:center}
+h1{margin:0;font-size:1.7rem}
+#portrait{margin:auto}
+#state{font-size:1.25rem;color:#c4adff}
+button{background:#25212e;border:1px solid #5a506a;border-radius:12px;color:inherit;font:inherit;min-height:46px;margin:4px;padding:8px 16px}
+button:focus-visible{outline:3px solid #c4adff}
+button:hover{background:#342a49}
+</style>
+<main>
+<h1>Event adapter demo</h1>
+<p>Choose a simulated event. No task or service is connected.</p>
+<div id="portrait" aria-hidden="true"></div>
+<p id="state" role="status"></p>
+<div id="events" role="group" aria-label="Simulated events"></div>
+</main>
+<script type="module" src="./demo.js"></script>
+</html>

@@ -1,0 +1,171 @@
+{
+  "blocked": [],
+  "layouts": [
+    {
+      "maxSizeHost": [
+        367.03125,
+        367.03125
+      ],
+      "stage": [
+        711.390625,
+        376.53125
+      ],
+      "width": 1440,
+      "height": 900,
+      "host": [
+        320,
+        320
+      ],
+      "contentWidth": 1440
+    },
+    {
+      "maxSizeHost": [
+        296.9375,
+        296.9375
+      ],
+      "width": 1024,
+      "stage": [
+        469,
+        305
+      ],
+      "contentWidth": 1024,
+      "height": 768,
+      "host": [
+        296.9375,
+        296.9375
+      ]
+    },
+    {
+      "host": [
+        320,
+        320
+      ],
+      "maxSizeHost": [
+        371.515625,
+        371.515625
+      ],
+      "width": 768,
+      "height": 1024,
+      "contentWidth": 768,
+      "stage": [
+        434,
+        529
+      ]
+    },
+    {
+      "maxSizeHost": [
+        309.59375,
+        309.59375
+      ],
+      "width": 390,
+      "stage": [
+        362,
+        335.390625
+      ],
+      "contentWidth": 390,
+      "height": 844,
+      "host": [
+        309.59375,
+        309.59375
+      ]
+    },
+    {
+      "maxSizeHost": [
+        300.125,
+        300.125
+      ],
+      "contentWidth": 375,
+      "stage": [
+        351,
+        322.5
+      ],
+      "host": [
+        300.125,
+        300.125
+      ],
+      "width": 375,
+      "height": 812
+    },
+    {
+      "height": 700,
+      "host": [
+        252.828125,
+        252.828125
+      ],
+      "width": 320,
+      "contentWidth": 320,
+      "stage": [
+        296,
+        300
+      ],
+      "maxSizeHost": [
+        252.828125,
+        252.828125
+      ]
+    }
+  ],
+  "failures": [],
+  "checks": 238,
+  "status": "PASS",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+  "groups": [
+    {
+      "checks": 18,
+      "name": "Layout 1440×900"
+    },
+    {
+      "name": "Layout 1024×768",
+      "checks": 18
+    },
+    {
+      "name": "Layout 768×1024",
+      "checks": 19
+    },
+    {
+      "checks": 19,
+      "name": "Layout 390×844"
+    },
+    {
+      "checks": 19,
+      "name": "Layout 375×812"
+    },
+    {
+      "name": "Layout 320×700",
+      "checks": 19
+    },
+    {
+      "name": "Gallery and favorites",
+      "checks": 35
+    },
+    {
+      "checks": 11,
+      "name": "Appearance, camera, gaze and reset"
+    },
+    {
+      "checks": 43,
+      "name": "States, moods, keyboard events and timeline"
+    },
+    {
+      "name": "Presets",
+      "checks": 9
+    },
+    {
+      "checks": 6,
+      "name": "Geometry validation"
+    },
+    {
+      "name": "Code formats",
+      "checks": 14
+    },
+    {
+      "checks": 2,
+      "name": "Corrupt local records"
+    },
+    {
+      "name": "Navigation and isolation",
+      "checks": 6
+    }
+  ],
+  "engine": "WebKitGTK 2.54.3",
+  "failedRequests": []
+}

@@ -1,0 +1,177 @@
++ set -e
++ node -v
+v24.24.0
++ node tests/layout.cjs
+Control markup and unique IDs pass
++ node tests/recipes.cjs
+570 base and layer combinations
+PASS · 96 distinct recipes, 96 registry matches, HTML, JS, React syntax, Tailwind classes and custom mixes
++ node tests/make-registry.cjs --check
+registry.json 96 entries 756535 bytes
++ node tests/export.cjs
+Export CLI passed for 96 buttons in all six formats and 570 mixed snippets.
++ '[' complete = base ']'
++ node tests/avatar/registry.mjs
+PASS 23 verified IDs, definitions, static thumbnails and palette. Separate 96-button registry.
++ node tests/avatar/player.mjs
+PASS | real SVG fallback, paused initialization, deterministic seek, speed, one RAF, replay, continuous state transitions and clock wrap, both motion overrides, visibility, idempotent cleanup
++ node tests/avatar/extension.mjs
+PASS host extension via pure pose, reduced motion and editor isolation
++ node --test tests/avatar/model.test.mjs tests/avatar/exports.test.mjs
+✔ distribute strict, round-trippable data and a licensed geometry prompt (28.303838ms)
+✔ static SVG uses the actual engine resting pose, colors, look and rotation (72.803997ms)
+✔ HTML bundles its runtime, ships no external resources and has an SVG fallback (53.61665ms)
+✔ React, JavaScript and agent modules use only local kit paths and React (52.800966ms)
+✔ unsupported formats and unsafe or invalid data are rejected (4.536039ms)
+✔ all 23 characters produce nine named export artifacts and re-importable data (650.216904ms)
+✔ all 23 definitions normalize exactly as upstream and round-trip in presets (152.653097ms)
+✔ imports check byte limits and return specific syntax errors (5.118896ms)
+✔ reject unknown fields, executable markup, unsafe paths and malformed eyes (7.064819ms)
+✔ native states, moods, materials, backgrounds and numeric extrema are accepted (1.307461ms)
+✔ preset schema rejects invalid names, additional keys and incorrect settings (4.091521ms)
+✔ favorites and custom presets survive reload without changing Button Lab data (9.827166ms)
+✔ blocked or full storage keeps edits in memory with a warning (4.895695ms)
+✔ unreadable or incompatible storage is kept intact (10.603953ms)
+✔ stale tabs cannot silently overwrite a newer collection (0.446741ms)
+✔ gallery and preset limits fail before committing the extra entry (122.990442ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1057.730405
++ node tools/build-avatar-exports.cjs --check
+Verified export-runtime.js · 158382 bytes · 34 local inputs
++ node tests/avatar/exports-host.cjs
+React 19.3.1 SSR rendered three real wrappers. Hydration and effects require a browser.
+Browser host built with the exported React, JS and AUTO event modules.
+Browser rendering not run. Add --browser to enable it.
++ node tests/avatar/core-source.mjs ../inputs
+{
+  "result": "PASS",
+  "package": "open-bot-avatar",
+  "version": "0.5.2",
+  "commit": "e10afe49d46da8ffcc6545f5d6e8ba1de4ea8c5d",
+  "treeId": "78afc305751f04e2e6eae095c11cab5fbdac48ce",
+  "files": 161,
+  "bytes": 1868053,
+  "logicalExecutable": "skills/generate-avatar/scripts/validate.sh",
+  "license": "MIT",
+  "licenseSha256": "891ecc8c486c4067b259a326895c539296e0a6d62afb9e2d21b410938badde24",
+  "galleryFilesWithColorMap": 17,
+  "archives": {
+    "upstreamSha256": "4c3f9ef9631604fae7aded5cd84fe70a08adde689905ceec3e7ccf00e1708c5d",
+    "autoSha256": "eeadb61e4efa63de24785e2eae10ade0fc4e9ccec5a70a87d9ddf9600636aad7",
+    "verifiedChecksumEntries": 174
+  }
+}
++ node tests/avatar/core.mjs ../inputs
+{
+  "result": "PASS",
+  "node": "v24.24.0",
+  "definitions": 23,
+  "states": [
+    "idle",
+    "thinking",
+    "working",
+    "waiting",
+    "blocked",
+    "done"
+  ],
+  "moods": [
+    "neutral",
+    "happy"
+  ],
+  "times": [
+    0,
+    0.9,
+    2.4
+  ],
+  "reducedMotion": [
+    false,
+    true
+  ],
+  "samples": 1656,
+  "perAvatar": {
+    "controller": 72,
+    "barbell": 72,
+    "mug": 72,
+    "lightbulb": 72,
+    "chat": 72,
+    "sprout": 72,
+    "watering-can": 72,
+    "book": 72,
+    "brain": 72,
+    "bull": 72,
+    "bunny": 72,
+    "camera": 72,
+    "cat": 72,
+    "cloud": 72,
+    "egg": 72,
+    "ghost": 72,
+    "magnifier": 72,
+    "paint-brush": 72,
+    "palette": 72,
+    "rocket": 72,
+    "shield": 72,
+    "star": 72,
+    "witch-hat": 72
+  },
+  "compiledModules": 37,
+  "referenceCompared": true,
+  "changedModules": [
+    "dom/fluffy/renderer.js",
+    "dom/glass/renderer.js",
+    "dom/mount.js"
+  ],
+  "renderDigestSha256": "cfa7d490c5fc7294e5b85c690fbcf3de3d375fb586d4fc7e054a32f0fbc5abe4",
+  "checks": [
+    "definition validation and normalization",
+    "deterministic SVG",
+    "finite frames",
+    "CSS scene frames and scene markup",
+    "pointer geometry and easing",
+    "state blending and reset",
+    "six events with mount spy, duplicate handling, invalid events and teardown"
+  ]
+}
++ node tests/avatar/core-adapter-dom.mjs
+{
+  "result": "PASS",
+  "node": "v24.24.0",
+  "jsdom": "26.1.0",
+  "cycles": 3,
+  "eventsPerCycle": 6,
+  "engine": "mountAvatar with CSS scene markup",
+  "checks": [
+    "status text",
+    "thinking and blocked shapes",
+    "duplicate events",
+    "system motion change",
+    "single queued frame",
+    "destroy clears mount and pending frame"
+  ],
+  "limits": "Simulated DOM, motion preference and frame clock. No pixel, layout or GPU measurements."
+}
++ python3 tools/engine-kit.py --check
+Engine kit verified 46 entries
++ for f in dist/avatar/*.js tests/avatar/ui.js
++ node --check dist/avatar/adapter.js
++ for f in dist/avatar/*.js tests/avatar/ui.js
++ node --check dist/avatar/export-runtime.js
++ for f in dist/avatar/*.js tests/avatar/ui.js
++ node --check dist/avatar/exports.js
++ for f in dist/avatar/*.js tests/avatar/ui.js
++ node --check dist/avatar/icons.js
++ for f in dist/avatar/*.js tests/avatar/ui.js
++ node --check dist/avatar/model.js
++ for f in dist/avatar/*.js tests/avatar/ui.js
++ node --check dist/avatar/player.js
++ for f in dist/avatar/*.js tests/avatar/ui.js
++ node --check dist/avatar/studio.js
++ for f in dist/avatar/*.js tests/avatar/ui.js
++ node --check tests/avatar/ui.js
++ echo 'All requested commands in this run exited successfully.'
+All requested commands in this run exited successfully.

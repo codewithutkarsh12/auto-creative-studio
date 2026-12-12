@@ -1,6 +1,10 @@
 # AUTO Creative Studio V2
 
-A private, portable copy of the button animation studio. Browse 96 effects across 32 categories, tune timing and colors, and combine a button with one of its supported layers. There are 570 valid combinations.
+[Avatar Lab](https://auto-creative-studio.vercel.app/avatar/) · [Button Lab](https://auto-creative-studio.vercel.app/) · [Release files and verification](docs/releases/avatar-1.1/README.md)
+
+Avatar Lab lets you pose and animate 23 characters. Start with the [workspace guide](docs/AVATAR.md), [engine sources and licenses](docs/AVATAR-ENGINE.md) or [avatar registry](dist/avatar/registry.json). For local use, open [the character workspace](http://127.0.0.1:8000/avatar/) after starting the server below.
+
+In Button Lab, browse 96 effects across 32 categories, tune timing and colors, and combine a button with one of its supported layers. There are 570 valid combinations.
 
 [Animation registry](dist/registry.json) · [Reuse and extension guide](docs/REUSE.md) · [Verification](docs/VERIFICATION.md)
 
@@ -42,6 +46,6 @@ The first 12 names and groups came from a saved reference image and an earlier A
 
 ## Privacy and updates
 
-This is an independent snapshot of the private site's version 3. No deployment credentials, browser favorites, named presets, source screenshots or hosting configuration are included. GitHub changes do not update the live site. The static files have no built-in login, so keep this repo private and use an owner-only host for any future deployment.
+Keep the repository private. Vercel Authentication protects the hosted files, including direct asset URLs. The static app has no built-in login. Browser favorites and named presets stay in each browser and origin.
 
-Run the [verification steps](docs/VERIFICATION.md) after editing. Commit the updated code and registry together.
+The Vercel project is connected to GitHub. Treat a push to main as a possible production release. Run the [Button Lab checks](docs/VERIFICATION.md) and [Avatar Lab checks](docs/AVATAR.md#rebuild-and-verify) first. Verify owner-only access before releasing. The [deployment configuration](vercel.json) serves only the prebuilt dist directory. Keep the tests, upstream development site and review archives outside it.
