@@ -269,12 +269,19 @@ button:disabled,input:disabled{opacity:.55;cursor:default}
  #collection{scroll-padding-top:8px}
 }
 
-/* Separate route. Never load the avatar engine in Button Lab. */
-.avatar-link {display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--lav);font-size:.875rem;text-decoration:none;min-height:44px;min-width:44px;border-radius:8px;white-space:nowrap}
-.avatar-link svg {width:20px;height:20px}
-.avatar-link:hover {color:white}
-.avatar-link:focus-visible {outline:2px solid #dbceff}
-@media(max-width:1150px){.header-actions{gap:12px}}
-@media(max-width:850px){.avatar-link span{display:none}}
+/* Give studio destinations a labelled row when the editor actions need the space. */
+@media(max-width:1480px){.header-actions{gap:14px}}
+@media(min-width:961px) and (max-width:1420px){
+ header .brand h1,header .brand .separator{display:none}
+}
+@media(max-width:1160px){.header-actions{gap:9px}}
+@media(max-width:960px){
+ :root{--bar:112px}
+ header{flex-wrap:wrap;padding-block:8px;gap:6px 4px}
+ header nav.studio-nav{order:3;width:100%}
+ header nav.studio-nav a{flex:1 0 auto}
+}
 @media(max-width:760px){.header-actions{gap:0}}
-@media(max-width:500px){header .brand h1, header .brand .separator{display:none}}
+@media(max-width:500px){header .brand h1,header .brand .separator{display:none}}
+@media(max-width:480px){header{padding-inline:12px}}
+@media(max-width:365px){header nav.studio-nav a{flex-basis:0}}

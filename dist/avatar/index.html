@@ -9,13 +9,19 @@
 <title>Avatar Lab · AUTO Creative Studio</title>
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="../workspaces.css">
 <script type="module" src="studio.js"></script>
 </head>
 <body>
 <a class="skip" href="#stage">Skip to preview</a>
 <header>
  <div class="brand"><a href="../" aria-label="AUTO Button Lab"><img src="../mark.svg" alt=""><svg viewBox="0 0 83 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 19 12 1h6l4 18h-5.4l-.68-3.5H8L5.8 19Zm10.5-7.6h4.75l-1.1-5.6ZM24 1h5.4l-1.9 11.1q-.5 2.9 3.6 2.9 4.4 0 4.96-3L38 1h5.3l-2 11.5Q40.2 19.4 30.5 19.4q-9.6 0-8.5-7zM44.9 1h18.7l-.8 4.6h-6.7L53.8 19h-5.5l2.4-13.4h-6.6zM73.6.6q10.5 0 9 9.4-1.7 9.4-12.1 9.4-10.5 0-8.9-9.4Q63.2.6 73.6.6Zm-.7 4.5q-5 0-5.9 4.9-.8 4.9 4.2 4.9 5.1 0 6-4.9.8-4.9-4.3-4.9Z"/></svg></a><b>Creative Studio</b></div>
- <nav aria-label="Workspace"><a href="../"><i data-i="pointer"></i>Button Lab</a><a href="./" aria-current="page"><i data-i="bot"></i>Avatar Lab</a></nav>
+ <nav class="studio-nav" aria-label="Workspace">
+  <a href="../"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M5 4l15 8-6 2-3 6z"/></svg>Button Lab</a>
+  <a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M5 7h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2 M12 3v4M8 12v2m8-2v2"/></svg>Avatar Lab</a>
+  <a href="../motion/" class="motion motion-link"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M2 18 10 6h4L6 18z M12 18l8-12 M18 18l4-6"/></svg>Motion Lab</a>
+  <a href="../visual-effects/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l2 6 6 3-6 2-2 7-2-7-7-2 7-3z"/></svg>Visual Effects</a>
+ </nav>
  <div class="actions"><button id="presetOpen" aria-label="Presets" aria-haspopup="dialog"><i data-i="layers"></i><span>Presets</span></button><button id="exportOpen" class="primary" aria-haspopup="dialog"><i data-i="code"></i>Export</button></div>
 </header>
 <div class="desk">

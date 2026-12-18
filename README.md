@@ -1,12 +1,20 @@
 # AUTO Creative Studio V2
 
-[Avatar Lab](https://auto-creative-studio.vercel.app/avatar/) · [Button Lab](https://auto-creative-studio.vercel.app/) · [Release files and verification](docs/releases/avatar-1.1/README.md)
+[Button Lab](dist/index.html) · [Avatar Lab](docs/AVATAR.md) · [Motion Lab](docs/MOTION.md) · [Visual Effects](dist/visual-effects/index.html)
+
+Start the local server below, then choose Motion Lab in the workspace bar to open Driftlab. The same four destinations are available on desktop and mobile.
+
+[Avatar release files and verification](docs/releases/avatar-1.1/README.md)
 
 Avatar Lab lets you pose and animate 23 characters. Start with the [workspace guide](docs/AVATAR.md), [engine sources and licenses](docs/AVATAR-ENGINE.md) or [avatar registry](dist/avatar/registry.json). For local use, open [the character workspace](http://127.0.0.1:8000/avatar/) after starting the server below.
 
 In Button Lab, browse 96 effects across 32 categories, tune timing and colors, and combine a button with one of its supported layers. There are 570 valid combinations.
 
 [Animation registry](dist/registry.json) · [Reuse and extension guide](docs/REUSE.md) · [Verification](docs/VERIFICATION.md)
+
+## Motion studies
+
+Open [Motion Lab](http://127.0.0.1:8000/motion/) after starting the local server. The [editor and integration guide](docs/MOTION.md) covers Driftlab, the six Phase 2 studies, three generative prints, HTML and JSON exports, and the separate [Visual Effects](http://127.0.0.1:8000/visual-effects/) workspace.
 
 ## Run the studio
 
@@ -48,4 +56,4 @@ The first 12 names and groups came from a saved reference image and an earlier A
 
 Keep the repository private. Vercel Authentication protects the hosted files, including direct asset URLs. The static app has no built-in login. Browser favorites and named presets stay in each browser and origin.
 
-The Vercel project is connected to GitHub. Treat a push to main as a possible production release. Run the [Button Lab checks](docs/VERIFICATION.md) and [Avatar Lab checks](docs/AVATAR.md#rebuild-and-verify) first. Verify owner-only access before releasing. The [deployment configuration](vercel.json) serves only the prebuilt dist directory. Keep the tests, upstream development site and review archives outside it.
+The Vercel project is connected to GitHub. Treat a push to main as a possible production release. Run the [Button Lab checks](docs/VERIFICATION.md), [Avatar Lab checks](docs/AVATAR.md#rebuild-and-verify) and [Motion Lab checks](docs/MOTION.md#local-verification) first. Verify owner-only access before releasing. The [deployment configuration](vercel.json) serves only the prebuilt dist directory. Keep the tests, upstream development site and review archives outside it.

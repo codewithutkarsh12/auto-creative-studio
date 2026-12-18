@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101014">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Motion Lab · AUTO Creative Studio</title>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="../workspaces.css">
+<script src="engine.js" defer></script>
+<script src="studio.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to preview</a>
+<header>
+ <a href="../" class="brand"><img src="../mark.svg" width="34" height="28" alt="">AUTO<span>Creative Studio</span></a>
+ <nav class="studio-nav" aria-label="Workspace">
+  <a href="../"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M5 4l15 8-6 2-3 6z"/></svg>Button Lab</a>
+  <a href="../avatar/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M5 7h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2 M12 3v4M8 12v2m8-2v2"/></svg>Avatar Lab</a>
+  <a href="./" aria-current="page" class="motion motion-link"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M2 18 10 6h4L6 18z M12 18l8-12 M18 18l4-6"/></svg>Motion Lab</a>
+  <a href="../visual-effects/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l2 6 6 3-6 2-2 7-2-7-7-2 7-3z"/></svg>Visual Effects</a>
+ </nav>
+ <button class="primary" id="export"><i data-icon="code"></i>Export</button>
+</header>
+<div class="layout">
+ <aside id="shelf" aria-label="Study library">
+  <h2>Studies <span class="mono" id="count"></span></h2>
+  <div id="collection"></div>
+  <a class="original" href="original/"><i data-icon="book"></i>Original six studies<i data-icon="arrow"></i></a>
+ </aside>
+ <main id="workspace" tabindex="-1">
+  <div class="mobile"><label for="jump">Study</label><select id="jump"></select></div>
+  <div class="top">
+   <div><div class="eyebrow" id="kind"></div><h1 id="title">Driftlab</h1></div>
+   <div id="devices" role="group" aria-label="Preview frame">
+    <button data-view="wide" title="Landscape preview" aria-label="Landscape preview" aria-pressed="true"><i data-icon="monitor"></i></button>
+    <button data-view="square" title="Square preview" aria-label="Square preview" aria-pressed="false"><i data-icon="square"></i></button>
+    <button data-view="portrait" title="Phone preview" aria-label="Phone preview" aria-pressed="false"><i data-icon="phone"></i></button>
+   </div>
+  </div>
+  <div class="monitor">
+   <div id="mat" data-view="wide"><div id="art"></div></div>
+   <div class="transport">
+    <button id="restart" title="Replay from start" aria-label="Replay from start"><i data-icon="restart"></i></button>
+    <button id="play" title="Play" aria-label="Play"><i data-icon="play"></i></button>
+    <input id="seek" type="range" min="0" max="1000" aria-label="Animation progress">
+    <span id="time" class="mono" aria-hidden="true"></span>
+    <button id="loop" aria-label="Reverse and repeat" aria-pressed="false" title="Reverse and repeat"><i data-icon="loop"></i></button>
+   </div>
+  </div>
+  <div class="sub"><span id="tip"></span><span class="mono" id="size"></span></div>
+  <div class="mobile"><a class="original" href="original/"><i data-icon="book"></i>Original six studies<i data-icon="arrow"></i></a></div>
+ </main>
+ <aside id="inspector" aria-label="Motion controls">
+  <div class="bar"><h2>Inspector</h2><button id="reset"><i data-icon="restart"></i>Reset</button></div>
+  <section id="scene">
+   <h3 id="scene-title">Time of day</h3>
+   <div role="group" aria-labelledby="scene-title" id="steps"></div>
+  </section>
+  <div class="param"><label for="amount"><span id="param"></span></label><output id="value" for="amount" aria-live="off"></output></div>
+  <input type="range" id="amount">
+  <section class="grades">
+   <h3>Color grade</h3>
+   <div id="colors" role="group" aria-label="Color grade"></div>
+  </section>
+  <section class="timing">
+   <h3>Timing</h3>
+   <div class="param"><label for="duration">Duration</label> <output for="duration" id="seconds" aria-live="off"></output></div>
+   <input type="range" id="duration" min="1" max="12" step=".1">
+   <label class="row" for="ease">Easing<select id="ease"></select></label>
+   <label class="row" for="reduce">Reduce motion<input id="reduce" type="checkbox" role="switch"></label>
+   <p id="motionNote" hidden></p>
+  </section>
+ </aside>
+</div>
+<dialog id="panel" aria-labelledby="dialogTitle">
+ <div class="bar"><h2 id="dialogTitle">Export motion</h2><button id="close" aria-label="Close export"><i data-icon="close"></i></button></div>
+ <label for="format">Format</label>
+ <select id="format"><option value="html">Standalone HTML</option><option value="json">Parameters · JSON</option><option value="script">JavaScript integration</option></select>
+ <p id="description"></p>
+ <textarea id="source" aria-label="Exported code" readonly spellcheck="false" wrap="off"></textarea>
+ <div class="actions"><button id="copy"><i data-icon="copy"></i>Copy</button><button id="download" class="primary"><i data-icon="download"></i>Download</button></div>
+ <p role="status" id="feedback"></p>
+</dialog>
+<div class="sr" role="status" id="status"></div>
+<noscript>Enable JavaScript to edit the motion studies.</noscript>
+</body></html>

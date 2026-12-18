@@ -1,0 +1,45 @@
+/* Plain links keep each renderer isolated and allow opening a lab in a new tab. */
+header .studio-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+}
+header .studio-nav a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  gap: 8px;
+  padding: 0 13px;
+  color: #c5c4d0;
+  font-size: 13.5px;
+  line-height: 1.28;
+  letter-spacing: -.018em;
+  white-space: nowrap;
+  text-decoration: none;
+  border-radius: 9px;
+  touch-action: manipulation;
+}
+header .studio-nav a svg {width: 18px; height: 18px}
+header .studio-nav a:hover {background: #222129; color: white}
+header .studio-nav [aria-current] {color: #d2bfff; background: #2b243d}
+header .studio-nav a:focus-visible {outline: 2px solid #d6c4ff; outline-offset: 1px}
+@media (max-width: 1240px) {
+  header .studio-nav a {padding-inline: 9px}
+  header .studio-nav a svg {display: none}
+}
+@media (max-width: 800px) {
+  header .studio-nav {order: 3; width: 100%; gap: 2px}
+  header .studio-nav a {flex: 1 0 auto; font-size: 13px; padding-inline: 4px}
+}
+@media (max-width: 480px) {
+  header .studio-nav a {padding-inline: 2px; font-size: 12px}
+}
+@media (max-width: 365px) {
+  header .studio-nav a {flex-basis: 0; white-space: normal; text-align: center; text-wrap: balance}
+}
+@media (forced-colors: active) {
+  header .studio-nav [aria-current] {text-decoration: underline; text-underline-offset: 4px}
+}

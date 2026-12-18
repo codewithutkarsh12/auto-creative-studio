@@ -1,0 +1,188 @@
+{
+  "schema": "auto.motion",
+  "version": 1,
+  "studies": [
+    {
+      "id": "editorial-entrance",
+      "name": "Editorial entrance",
+      "kind": "Typography",
+      "label": "Lift",
+      "unit": "px",
+      "min": 8,
+      "max": 80,
+      "amount": 36,
+      "duration": 1.8,
+      "progress": 1,
+      "grade": 0,
+      "phase": 2
+    },
+    {
+      "id": "architectural-hinge",
+      "name": "Architectural hinge",
+      "kind": "Paper / CSS 3D",
+      "label": "Fold angle",
+      "unit": "°",
+      "min": 0,
+      "max": 85,
+      "amount": 57,
+      "duration": 4,
+      "progress": 1,
+      "grade": 2,
+      "phase": 2
+    },
+    {
+      "id": "contour-field",
+      "name": "Contour field",
+      "kind": "Topography",
+      "label": "Amplitude",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "amount": 65,
+      "duration": 7,
+      "progress": 0.36,
+      "grade": 1,
+      "phase": 2
+    },
+    {
+      "id": "exploded-assembly",
+      "name": "Exploded assembly",
+      "kind": "Product / CSS 3D",
+      "label": "Separation",
+      "unit": " px",
+      "min": 0,
+      "max": 90,
+      "amount": 76,
+      "duration": 3.6,
+      "progress": 1,
+      "grade": 3,
+      "phase": 2
+    },
+    {
+      "id": "three-part-narrative",
+      "name": "Three-part narrative",
+      "kind": "Scroll story",
+      "label": "Symbol size",
+      "unit": "%",
+      "min": 30,
+      "max": 100,
+      "amount": 68,
+      "duration": 6,
+      "progress": 0,
+      "grade": 0,
+      "phase": 2
+    },
+    {
+      "id": "light-through-time",
+      "name": "Light through time",
+      "kind": "Atmosphere",
+      "label": "Sun size",
+      "unit": "%",
+      "min": 20,
+      "max": 100,
+      "amount": 67,
+      "duration": 8,
+      "progress": 1,
+      "grade": 0,
+      "phase": 2
+    },
+    {
+      "id": "orbit-weave",
+      "name": "Orbit weave",
+      "kind": "Geometric print",
+      "label": "Loops",
+      "unit": "",
+      "min": 5,
+      "max": 35,
+      "amount": 21,
+      "duration": 5,
+      "progress": 0.27,
+      "grade": 3,
+      "phase": 3
+    },
+    {
+      "id": "signal-grid",
+      "name": "Signal grid",
+      "kind": "Halftone",
+      "label": "Density",
+      "unit": "",
+      "min": 12,
+      "max": 50,
+      "amount": 32,
+      "duration": 5,
+      "progress": 0.31,
+      "grade": 1,
+      "phase": 3
+    },
+    {
+      "id": "ribbon-relay",
+      "name": "Ribbon relay",
+      "kind": "Kinetic sculpture",
+      "label": "Twist",
+      "unit": "°",
+      "min": 90,
+      "max": 720,
+      "amount": 430,
+      "duration": 6,
+      "progress": 0.48,
+      "grade": 2,
+      "phase": 3
+    },
+    {
+      "id": "driftlab-hero",
+      "name": "Driftlab",
+      "kind": "Interactive type",
+      "label": "Drift range",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "amount": 74,
+      "duration": 10,
+      "progress": 0,
+      "grade": 4,
+      "phase": 3
+    }
+  ],
+  "palettes": {
+    "Ember": [
+      "#161732",
+      "#503269",
+      "#c45470",
+      "#ff9450",
+      "#fff0b2"
+    ],
+    "Lagoon": [
+      "#081f31",
+      "#125164",
+      "#16a7a1",
+      "#90edc6",
+      "#fff3c1"
+    ],
+    "Saffron": [
+      "#281522",
+      "#853846",
+      "#e86636",
+      "#ffbb41",
+      "#fff1ca"
+    ],
+    "Iris": [
+      "#171439",
+      "#433790",
+      "#7660e7",
+      "#e4a0ef",
+      "#fff2dc"
+    ],
+    "Bloom": [
+      "#24163e",
+      "#942678",
+      "#fa5798",
+      "#ffb8d3",
+      "#ffeaff"
+    ]
+  },
+  "eases": [
+    "Linear",
+    "Smooth",
+    "Ease out"
+  ]
+}
